@@ -3,25 +3,25 @@ import java.nio.file.*;
 import java.util.*;
 
 public class Hoja {
-    private final Map<Coordenada, Celda> celdas = new HashMap<>();
+    private final Map<ReferenciaCelda, Celda> celdas = new HashMap<>();
 
     public void poner(String id, String contenido) {
-        Coordenada pos = Coordenada.de(id);
+        ReferenciaCelda referencia = ReferenciaCelda.de(id);
         if (contenido.isEmpty()) {
-            celdas.remove(pos);
+            celdas.remove(referencia);
         } else {
-            celdas.put(pos, new Celda(contenido));
+            celdas.put(referencia, new Celda(referencia, ContenidoCelda.de(contenido)));
         }
     }
 
     public String contenido(String id) {
-        Celda celda = celdas.get(Coordenada.de(id));
+        Celda celda = celdas.get(ReferenciaCelda.de(id));
         if (celda == null) return "";
-        return celda.contenido();
+        return celda.contenido().texto();
     }
     public int[] tamano() {
         int filas = 0, columnas = 0;
-        for (Coordenada pos : celdas.keySet()) {
+        for (ReferenciaCelda pos : celdas.keySet()) {
             filas = Math.max(filas, pos.fila());
             columnas = Math.max(columnas, pos.columna());
         }
@@ -33,7 +33,7 @@ public class Hoja {
         for (int fila = 1; fila <= tam[0]; fila++) {
             List<String> celdasFila = new ArrayList<>();
             for (int col = 1; col <= tam[1]; col++) {
-                celdasFila.add(contenido(Coordenada.nombreColumna(col) + fila).replace(';', ','));
+                celdasFila.add(contenido(ReferenciaCelda.nombreColumna(col) + fila).replace(';', ','));
             }
             lineas.add(String.join(";", celdasFila).replaceAll(";+$", ""));
         }
@@ -50,7 +50,7 @@ public class Hoja {
                 if (contenido.startsWith("=")) {
                     contenido = contenido.replace(',', ';');
                 }
-                String id = Coordenada.nombreColumna(col + 1) + (fila + 1);
+                String id = ReferenciaCelda.nombreColumna(col + 1) + (fila + 1);
                 hoja.poner(id, contenido);
             }
         }

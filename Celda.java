@@ -1,11 +1,17 @@
 class Celda {
-    private final String contenido;
+    private final ReferenciaCelda referencia;
+    private final ContenidoCelda contenido;
 
-    Celda(String contenido) {
+    Celda(ReferenciaCelda referencia, ContenidoCelda contenido) {
+        this.referencia = referencia;
         this.contenido = contenido;
     }
 
-    String contenido() {
+    ReferenciaCelda referencia() {
+        return referencia;
+    }
+
+    ContenidoCelda contenido() {
         return contenido;
     }
 }

@@ -1,6 +1,6 @@
-record Coordenada(int columna, int fila) {
+record ReferenciaCelda(int columna, int fila) {
 
-    static Coordenada de(String id) {
+    static ReferenciaCelda de(String id) {
         id = id.toUpperCase();
         if (!id.matches("[A-Z]+[1-9]\\d*")) throw new IllegalArgumentException("Celda invalida: " + id);
         int i = 0, columna = 0;
@@ -8,7 +8,7 @@ record Coordenada(int columna, int fila) {
             columna = columna * 26 + (id.charAt(i) - 'A' + 1);
             i++;
         }
-        return new Coordenada(columna, Integer.parseInt(id.substring(i)));
+        return new ReferenciaCelda(columna, Integer.parseInt(id.substring(i)));
     }
 
     static String nombreColumna(int columna) {

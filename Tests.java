@@ -33,7 +33,11 @@ public class Tests {
         eq("borrar celda", "", h.contenido("B1"));
         eq("celda invalida", true, falla(() -> h.poner("1A", "x")));
         eq("celda A0 invalida", true, falla(() -> h.contenido("A0")));
-        eq("columna AA", "AA1", Coordenada.de("AA1").toString());
+        eq("tipo texto", true, ContenidoCelda.de("hola") instanceof ContenidoTexto);
+        eq("tipo numero", true, ContenidoCelda.de("-3.5") instanceof ContenidoNumero);
+        eq("tipo formula", true, ContenidoCelda.de("=A1+1") instanceof ContenidoFormula);
+        eq("celda guarda su referencia", "B2", new Celda(ReferenciaCelda.de("b2"), ContenidoCelda.de("1")).referencia().toString());
+        eq("columna AA", "AA1", ReferenciaCelda.de("AA1").toString());
 
         Path t = Files.createTempFile("hoja", ".s2v");
         Files.writeString(t, "=C1+C2;4;1\n;;2\n;TOTAL;=A1+B1\n");
