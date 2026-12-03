@@ -40,7 +40,7 @@ Comandos: `poner <celda> <contenido>`, `ver <celda>`, `cargar <archivo>`,
 
 ## Resultados de las pruebas
 
-![Corrida de Tests](img/corrida-pruebas.png)
+![Ejecución de Tests](img/corrida-pruebas.png)
 
 Cada linea `OK` es una prueba que compara lo que se esperaba con lo que el
 programa devolvio, y solo dice `OK` si son iguales. Si alguna fallara se veria
@@ -73,9 +73,9 @@ OK    recargar
 TODAS LAS PRUEBAS PASARON
 ```
 
-## Ejemplo de una corrida
+## Ejemplo de una ejecución
 
-![Corrida del programa](img/corrida-programa.png)
+![Ejecución del programa](img/corrida-programa.png)
 
 Como leerla: las lineas con `>` son lo que se escribe y las de abajo son la
 respuesta. Es correcta porque:
